@@ -13,10 +13,10 @@ Careful consideration went into the design of the database schema and SQL querie
  - [x] Rails ActiveJob integration
  - [x] Thread safety
  - [x] Async/Fiber Scheduler integration
+ - [x] Graceful shutdown
+ - [x] Fork resilience 
  - [ ] Polyphony integration 
  - [ ] Timeout support for job execution
- - [ ] Graceful shutdown
- - [ ] Fork resilience 
 
 ## How to use Litejob?
 ### Native Interface

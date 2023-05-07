@@ -19,7 +19,7 @@ Litestack components (e.g. Litejob, Litecache, Litecable) can optionally use Lit
  - [x] Graceful shutdown
  - [x] Fork resilience 
  - [ ] Polyphony integration 
- - [ ] Web interface 
+ - [ ] Web reporting interface 
 
 ## How to use Litemetric?
 For any class for which you need to collect metrics just include the Litemetric::Measurable module. Then we can set a unique identifier for the class by overriding the #metrics_identifier method. 
@@ -51,19 +51,29 @@ class ImportantClass
     end
   end
 ```
+Events can optionally have keys, to be able to differentiate them, here is an example that uses both event and key names when reporting a metrics:
 
-Sometimes an action needs to be reported multiple times. Like for example when you need to report job insertion rate for each named queue and for all the queues at once. Litemetric provides a simple way to achieve this
+```ruby
+class Ticker
+  def change(symbol, value)
+    capture("change", symbol, value)
+  end
+end
+```
+This will results in each symbol being unique in the metrics database, such that it can be reported on alone or in aggregation with other symbols under the same "change" action.
+
+Sometimes an action needs to be report on multiple keys at the same time. Like for example when you need to report job insertion rate for each named queue and for all the queues at once. Litemetric provides a simple way to achieve this
 
 ```ruby    
   # capture multiple events in one shot
   def enqueue(queue_name, job)
     # do the action
-    capture(["enqueue-all", "enqueue-#{queue_name}"])
+    capture("enqueue", ["all", queue_name])
   end
 
   # also with measurement
   def perform(queue_name, job)
-    measure(["perform-all", "perform-#{queue_name}"]) do
+    measure(perform, ["all", queue_name]) do
       # do the action
     end
   end  
@@ -96,24 +106,5 @@ You can simply use the native interface in your Rails application, but if you wa
 
 ## Viewing metrics
 
-Currently Litemetric lacks a UI (this is being addressed atm). But until then, all the metrics collected are stored in the litemetric database (metrics.db by default). The data is stored in two tables, an events table that stores the data for the last 24 hours, aggregated by the hour and the events_summary table, which stores the data for the last year, aggregated by the data. Their schema is as follows (simplified):
-
-```sql
-  CREATE TABLE events(id, name, count, value, created_at, PRIMARY KEY(id, name, created_at)) WITHOUT ROWID;
-  CREATE TABLE events_summary(id, name, count, value, created_at, PRIMARY KEY(id, name, created_at)) WITHOUT ROWID;
-```
-The Litemetric class offers some methods that can be used to report on the events
-
-```ruby
-  # Litemetric is a singleton, there can only be one instance in a process
-  metrics = Litemetric.instance
-
-  # gets a list of all the topics that published events in the last 30 days
-  metrics.topics 
-
-  # get a list of all the events captured for a specific topic in the last 30 days
-  # each event will have a count of all its occurrences and a sum of the values of these events
-  metrics.events(topic)
-```
-
+TODO
 

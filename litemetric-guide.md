@@ -88,7 +88,7 @@ Litemetric looks for a litemetric.yml file in its working directory, the syntax 
 > The db path should preferably be outside of your application folder, in order to prevent accidental overrides during deployment
 
 ### Enabling metric collection for Litejob & Litecache 
-You can simply use the native interface in your Rails application, but if you want to specifically use the ActiveJob interface you can configure it as such in your environment file (e.g. production.rb)
+In their respective configuration files, you need to add this directive:
 ```yaml
  metrics: true # default is false
 ```

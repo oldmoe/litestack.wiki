@@ -137,14 +137,20 @@ Once started up properly, liteboard will show a simple break down of the events 
 ### index => / 
 Shows the list of topics for which events were captured in the time range selected. For each topic you see the count of captured events and a historical trend of event counts over time 
 
+![index](https://github.com/oldmoe/litestack/blob/master/assets/index_page.png?raw=true)
+
 ### topic => /topics/:topic
 Show the data collected for a specific topic, showing different event names and their counts, and in case they had values, it will show average, total, min and max values. It will also show trendlines for counts and average values over time.
+
+![topic](https://github.com/oldmoe/litestack/blob/master/assets/topic_page.png?raw=true)
 
 Optionally, a topic can publish snapshots of its state to Litemetric, and it will be displayed (if it exists) in that page
 
 ### event => /topics/:topic/events/:event
 
 This pages show data for a specific event type, listing keys and their counts, value (avg, total, min & max) and the same trend lines like in the topics page.
+
+![event](https://github.com/oldmoe/litestack/blob/master/assets/event_page.png?raw=true)
 
 ## Data Aggregation & Summarization
 Litemetric strives to be simple and lightweight, hence it doesn't try to keep data at the highest resolution, rather it is very aggressive in trying to aggregate and summarize data, it only keeps data a finer resolution if it is very fresh. These are the general breakdowns of data granularity:

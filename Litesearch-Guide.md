@@ -1,6 +1,6 @@
 Litesearch is a simple, flexible and extremely fast full text search engine for Ruby applications. 
 
-This guide focuses on direct usage of Litesearch, if you are interested in ActiveRecord integration then check here, for Sequel integration check here.
+This guide focuses on direct usage of Litesearch, if you are interested in ActiveRecord integration then check [here](https://github.com/oldmoe/litestack/wiki/Litesearch-ActiveRecord-guide), for Sequel integration check [here](https://github.com/oldmoe/litestack/wiki/Litesearch-Sequel-guide).
 
 ### Requirements
 

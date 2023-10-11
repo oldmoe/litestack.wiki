@@ -25,9 +25,11 @@ class Book < ActiveRecord::Base
   include Litesearch::Model
 
   litesearch do |schema|
-    schema.fields [:publishing_year, :description]
-    schema.field :title, weight: 5
+    schema.fields [:publishing_year, :description] # these fields has a weight of 1
+    schema.field :title, weight: 5 # higher weight field
+    schema.field :ISBN, col: :isbn_code # a field mapping to a different column name
     schema.field :author, target: 'auhtors.name', col: :author_id
+    schema.filter_column :indexed # a column (can be virtual, with any expression) whose value (true or false) determines whether to index or not
   end
 end
 ```

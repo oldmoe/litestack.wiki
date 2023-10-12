@@ -34,7 +34,7 @@ idx.remove(1)
 # remove all documents
 idx.clear!
 # drop the index
-idx.drop
+idx.drop!
 ```
 
 ### Searching the index

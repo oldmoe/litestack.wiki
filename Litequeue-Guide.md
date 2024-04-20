@@ -1,6 +1,3 @@
-Here's some generated docs if anyone wants to add to wiki
-
-
 # Litequeue Usage Guide
 
 Litequeue is a simple and efficient queueing system for Ruby applications. This guide covers how to use Litequeue for creating queues, adding, and removing values.
